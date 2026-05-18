@@ -1,0 +1,8 @@
+{
+  "name": "LeadFlow CRM",
+  "description": "A modern, lightweight Client Lead Management System for tracking, managing, and converting website leads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

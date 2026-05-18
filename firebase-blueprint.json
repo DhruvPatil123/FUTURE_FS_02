@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Information about a potential client",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the lead" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "status": { 
+          "type": "string", 
+          "enum": ["new", "contacted", "qualified", "converted", "lost"],
+          "description": "Current status of the lead"
+        },
+        "source": { "type": "string", "description": "Where the lead came from (e.g. Website, LinkedIn)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when lead was created" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp when lead was last updated" },
+        "ownerId": { "type": "string", "description": "ID of the user who owns this lead" }
+      },
+      "required": ["name", "email", "status", "createdAt", "updatedAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "Follow-up notes for a lead",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string", "description": "Content of the note" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when note was created" },
+        "authorId": { "type": "string", "description": "ID of the user who wrote the note" },
+        "authorName": { "type": "string", "description": "Name of the user who wrote the note" }
+      },
+      "required": ["content", "createdAt", "authorId"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Follow-up task for a lead",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the task" },
+        "status": { "type": "string", "enum": ["pending", "completed"], "description": "Task status" },
+        "dueDate": { "type": "string", "format": "date-time", "description": "When the task is due" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When task was created" }
+      },
+      "required": ["title", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Collection of all leads"
+    },
+    "/leads/{leadId}/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Follow-up notes for a specific lead"
+    },
+    "/leads/{leadId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tasks for a specific lead"
+    }
+  }
+}
